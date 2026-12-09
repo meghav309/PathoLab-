@@ -1,0 +1,22 @@
+<h1>Laboratory overview</h1>
+@if (state.loading()) {
+  <mat-spinner diameter="28" aria-label="Loading" />
+} @else if (state.failed()) {
+  <p role="alert">
+    Unable to load data. <button mat-button (click)="refresh()">Retry</button>
+  </p>
+} @else if (state.value(); as data) {
+  <div class="stats">
+    @for (c of cards; track c.key) {
+      <article class="stat">
+        <span class="stat-icon" [attr.data-key]="c.key">{{ c.icon }}</span
+        ><span>{{ c.label }}</span
+        ><strong>{{ data.summary[c.key] }}</strong>
+      </article>
+    }
+  </div>
+  <article>
+    <h2>Recent orders today</h2>
+    <orders-table [rows]="data.orders" />
+  </article>
+}

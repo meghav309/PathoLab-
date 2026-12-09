@@ -1,0 +1,95 @@
+<h1>Test catalog</h1>
+<article>
+  <h2>Add test</h2>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="fields">
+      <label
+        >Test name<input type="text" formControlName="name" />
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <small>This field is required.</small>
+        }</label
+      ><label
+        >Test code<input type="text" formControlName="code" />
+        @if (form.controls.code.touched && form.controls.code.invalid) {
+          <small>This field is required.</small>
+        }</label
+      ><label
+        >Sample type<input type="text" formControlName="sampleType" />
+        @if (
+          form.controls.sampleType.touched && form.controls.sampleType.invalid
+        ) {
+          <small>This field is required.</small>
+        }</label
+      ><label
+        >Normal range<input
+          type="text"
+          formControlName="normalRange"
+          placeholder="70 - 110 mg/dL"
+        />
+        @if (
+          form.controls.normalRange.touched && form.controls.normalRange.invalid
+        ) {
+          <small>This field is required.</small>
+        }</label
+      ><label
+        >Price (₹)<input
+          type="number"
+          formControlName="price"
+          min="0.01"
+          step="0.01"
+        />
+        @if (form.controls.price.touched && form.controls.price.invalid) {
+          <small>Enter a positive amount with up to two decimals.</small>
+        }
+      </label>
+    </div>
+    <button mat-flat-button [disabled]="form.invalid || saving">
+      {{ saving ? "Saving…" : "Add test" }}
+    </button>
+  </form>
+</article>
+<article>
+  <div class="section-head">
+    <h2>Available tests</h2>
+    <input
+      aria-label="Search tests by name"
+      type="search"
+      [formControl]="search"
+      placeholder="Search by test name"
+    />
+  </div>
+  @if (state.loading()) {
+    <mat-spinner diameter="28" aria-label="Loading" />
+  } @else if (state.failed()) {
+    <p role="alert">
+      Unable to load data. <button mat-button (click)="refresh()">Retry</button>
+    </p>
+  } @else if (state.value()?.length) {
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Test name</th>
+            <th>Code</th>
+            <th>Sample type</th>
+            <th>Normal range</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of state.value(); track t.id) {
+            <tr>
+              <td>{{ t.name }}</td>
+              <td class="identifier">{{ t.code }}</td>
+              <td>{{ t.sampleType }}</td>
+              <td>{{ t.normalRange }}</td>
+              <td>{{ t.price | currency: "INR" }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <empty-state message="No matching tests." />
+  }
+</article>

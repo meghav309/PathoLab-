@@ -1,0 +1,118 @@
+<h1>Result workbench</h1>
+<mat-tab-group
+  ><mat-tab label="Pending orders"
+    ><div class="panels">
+      <article>
+        <h2>Pending orders</h2>
+        <input
+          type="search"
+          [formControl]="search"
+          aria-label="Search pending orders"
+          placeholder="Search patient, order or test"
+        />
+        @if (pending.loading()) {
+          <mat-spinner diameter="28" aria-label="Loading" />
+        } @else if (pending.failed()) {
+          <p role="alert">
+            Unable to load data.
+            <button mat-button (click)="refresh()">Retry</button>
+          </p>
+        } @else {
+          @for (o of filtered; track o.id) {
+            <button
+              class="queue"
+              [class.selected]="selected?.id === o.id"
+              [disabled]="saving"
+              (click)="choose(o)"
+            >
+              <b>{{ o.patientName }}</b
+              ><span>{{ o.test.name }}</span
+              ><code>{{ o.orderNo }}</code>
+            </button>
+          } @empty {
+            <empty-state message="No matching pending orders." />
+          }
+        }
+      </article>
+      <article>
+        @if (selected; as o) {
+          <h2>Enter result</h2>
+          <dl>
+            <dt>Order number</dt>
+            <dd>{{ o.orderNo }}</dd>
+            <dt>Patient</dt>
+            <dd>{{ o.patientName }}</dd>
+            <dt>Phone</dt>
+            <dd>{{ o.phone }}</dd>
+            <dt>Order date</dt>
+            <dd>{{ o.orderDate }}</dd>
+            <dt>Test</dt>
+            <dd>{{ o.test.name }} · {{ o.test.code }}</dd>
+            <dt>Sample type</dt>
+            <dd>{{ o.test.sampleType }}</dd>
+            <dt>Normal range</dt>
+            <dd>{{ o.test.normalRange }}</dd>
+          </dl>
+          <form [formGroup]="form" (ngSubmit)="save()">
+            <label
+              >Result value<input type="text" formControlName="resultValue" />
+              @if (
+                form.controls.resultValue.touched &&
+                form.controls.resultValue.invalid
+              ) {
+                <small>This field is required.</small>
+              }</label
+            ><label
+              >Technician notes<textarea
+                rows="3"
+                maxlength="2000"
+                formControlName="technicianNotes"
+              ></textarea></label
+            ><button mat-flat-button [disabled]="form.invalid || saving">
+              {{ saving ? "Saving…" : "Save & Mark Completed" }}
+            </button>
+          </form>
+        } @else {
+          <h2>Result entry</h2>
+          <empty-state message="Select a pending order to enter its result." />
+        }
+      </article></div></mat-tab
+  ><mat-tab label="Completed Results"
+    ><article>
+      <h2>Completed results</h2>
+      @if (completed.loading()) {
+        <mat-spinner diameter="28" aria-label="Loading" />
+      } @else if (completed.failed()) {
+        <p role="alert">
+          Unable to load data.
+          <button mat-button (click)="refresh()">Retry</button>
+        </p>
+      } @else if (completed.value()?.length) {
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Test</th>
+                <th>Result</th>
+                <th>Flag</th>
+                <th>Report</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of completed.value(); track r.id) {
+                <tr>
+                  <td>{{ r.order.patientName }}</td>
+                  <td>{{ r.order.test.name }}</td>
+                  <td>{{ r.resultValue }}</td>
+                  <td><status-chip [value]="r.flag" /></td>
+                  <td><button mat-button (click)="view(r)">View</button></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <empty-state message="Completed results will appear here." />
+      }</article></mat-tab
+></mat-tab-group>

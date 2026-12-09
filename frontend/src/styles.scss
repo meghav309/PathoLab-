@@ -1,0 +1,367 @@
+@use "@angular/material" as mat;
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+      ),
+      typography: "Inter Variable",
+      density: 0,
+    )
+  );
+  --mat-sys-primary: #0f766e;
+  --mat-sys-on-primary: #fff;
+  --mat-sys-surface: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f2f6f7;
+  color: #183938;
+  font:
+    14px/1.5 "Inter Variable",
+    Inter,
+    sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 222px;
+  background: #103d3b;
+  color: white;
+  padding: 30px 16px;
+  z-index: 4;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -1.2px;
+  margin: 0 9px 44px;
+}
+.brand b {
+  background: #a8e6ce;
+  color: #0e554c;
+  border-radius: 10px;
+  padding: 1px 9px;
+}
+.brand b,
+nav a span {
+  font-family: Arial, sans-serif;
+}
+nav a {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  text-decoration: none;
+  color: #cee1dd;
+  padding: 12px 14px;
+  border-radius: 9px;
+  margin: 6px 0;
+  font-weight: 550;
+}
+nav a.active,
+nav a:hover {
+  background: #205653;
+  color: #fff;
+}
+nav a span {
+  font-size: 20px;
+  width: 21px;
+  text-align: center;
+}
+main {
+  margin-left: 222px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border-bottom: 1px solid #dce6e6;
+  padding: 19px clamp(16px, 4vw, 54px);
+}
+header time {
+  margin-left: auto;
+  color: #56706d;
+  font-size: 13px;
+}
+.page {
+  max-width: 1450px;
+  margin: auto;
+  padding: 25px clamp(16px, 4vw, 54px) 50px;
+}
+h1 {
+  font-size: clamp(27px, 3vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -1.6px;
+  margin: 12px 0 25px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.55px;
+  margin: 0 0 17px;
+}
+article {
+  background: #fff;
+  border: 1px solid #dae6e3;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #143c3808;
+  padding: 22px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.stat {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 8px;
+  color: #48605e;
+}
+.stat strong {
+  font-size: 36px;
+  line-height: 1;
+  color: #143e3a;
+  grid-column: 1;
+  grid-row: 2;
+}
+.stat-icon {
+  grid-column: 2;
+  grid-row: 1/3;
+  padding: 4px 10px;
+  font-size: 21px;
+  background: #e2f4ee;
+  color: #11695c;
+  border-radius: 10px;
+}
+.stat-icon[data-key="pending"] {
+  background: #fff1d3;
+  color: #805710;
+}
+.stat-icon[data-key="totalTests"] {
+  background: #edf0fb;
+  color: #495b95;
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.section-head h2 {
+  margin: 0;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+th {
+  color: #58716d;
+  background: #f4f8f7;
+  font-size: 12px;
+}
+th,
+td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e4edea;
+}
+td {
+  font-size: 13px;
+}
+.identifier,
+code {
+  font-family: ui-monospace, monospace;
+  color: #28665f;
+  white-space: nowrap;
+}
+.chip {
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  font-weight: 750;
+  border-radius: 20px;
+  padding: 5px 9px;
+  color: #51605f;
+  background: #edf0ef;
+}
+.chip[data-status="PENDING"] {
+  background: #fff0ce;
+  color: #865506;
+}
+.chip[data-status="COMPLETED"],
+.chip[data-status="NORMAL"] {
+  background: #dcf6e9;
+  color: #126841;
+}
+.chip[data-status="ABNORMAL"] {
+  background: #ffe6e2;
+  color: #973627;
+}
+.empty {
+  background: #f7faf9;
+  border: 1px dashed #cddbd8;
+  padding: 24px;
+  text-align: center;
+  color: #56706a;
+  border-radius: 8px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #bbceca;
+  border-radius: 7px;
+  background: white;
+  color: #214440;
+  font-weight: 400;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #0f766e;
+  outline-offset: 1px;
+}
+small {
+  color: #ad342c;
+}
+.panels {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) 1.6fr;
+  gap: 16px;
+}
+.mat-mdc-tab-body-content article {
+  margin-top: 18px;
+}
+.queue {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  text-align: left;
+  background: white;
+  border: 1px solid #d5e2df;
+  border-radius: 8px;
+  margin-top: 10px;
+  padding: 12px;
+  color: inherit;
+}
+.queue.selected {
+  border-color: #0f766e;
+  background: #eef9f5;
+}
+.queue span {
+  color: #59746e;
+}
+dl {
+  display: grid;
+  grid-template-columns: minmax(108px, 0.8fr) 1.5fr;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+dt {
+  color: #5a726d;
+}
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.menu,
+.scrim {
+  display: none;
+}
+mat-spinner {
+  margin: 16px auto;
+}
+@media (max-width: 1050px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  aside {
+    transform: translateX(-100%);
+  }
+  aside.open {
+    transform: translateX(0);
+  }
+  main {
+    margin: 0;
+  }
+  .menu {
+    display: block;
+    background: none;
+    border: 0;
+    color: #205951;
+    font-size: 20px;
+  }
+  .scrim {
+    display: block;
+    background: #102c2870;
+    position: fixed;
+    inset: 0;
+    border: 0;
+    z-index: 3;
+  }
+  .panels {
+    grid-template-columns: 1fr;
+  }
+  .section-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .page {
+    padding: 16px;
+  }
+  .stat,
+  article {
+    padding: 16px;
+  }
+  .stats {
+    gap: 10px;
+  }
+  .stat-icon {
+    font-size: 16px;
+    padding: 3px 6px;
+  }
+  .stat strong {
+    font-size: 29px;
+  }
+}

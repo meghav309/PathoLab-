@@ -1,0 +1,30 @@
+@if (open) {
+  <button
+    class="scrim"
+    aria-label="Close navigation"
+    (click)="open = false"
+  ></button>
+}
+<aside [class.open]="open">
+  <div class="brand"><b>✚</b> PathoLab</div>
+  <nav>
+    @for (link of links; track link.path) {
+      <a
+        [routerLink]="link.path"
+        routerLinkActive="active"
+        (click)="open = false"
+        ><span aria-hidden="true">{{ link.icon }}</span
+        >{{ link.label }}</a
+      >
+    }
+  </nav>
+</aside>
+<main>
+  <header>
+    <button class="menu" aria-label="Toggle navigation" (click)="open = !open">
+      ☰</button
+    ><strong>{{ title }}</strong
+    ><time>{{ date | date: "EEE, d MMM yyyy" }}</time>
+  </header>
+  <section class="page"><router-outlet /></section>
+</main>

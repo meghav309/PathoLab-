@@ -1,0 +1,81 @@
+<h1>Lab requests</h1>
+<article>
+  <h2>Create order</h2>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="fields">
+      <label
+        >Patient name<input
+          type="text"
+          formControlName="patientName"
+          maxlength="255"
+        />
+        @if (
+          form.controls.patientName.touched && form.controls.patientName.invalid
+        ) {
+          <small>Enter at least two non-space characters.</small>
+        }</label
+      ><label
+        >Phone<input
+          type="tel"
+          formControlName="phone"
+          maxlength="10"
+          inputmode="numeric"
+        />
+        @if (form.controls.phone.touched && form.controls.phone.invalid) {
+          <small>Enter a 10-digit phone number.</small>
+        }</label
+      ><label
+        >Pathology test<select formControlName="testId">
+          <option [ngValue]="0">Select a test</option>
+          @for (t of catalog.value(); track t.id) {
+            <option [ngValue]="t.id">
+              {{ t.name }} · {{ t.price | currency: "INR" }}
+            </option>
+          }
+        </select>
+        @if (form.controls.testId.touched && form.controls.testId.invalid) {
+          <small>Select a test.</small>
+        }</label
+      ><label
+        >Order date<input type="date" formControlName="orderDate" />
+        @if (
+          form.controls.orderDate.touched && form.controls.orderDate.invalid
+        ) {
+          <small>This field is required.</small>
+        }
+      </label>
+    </div>
+    @if (catalog.loading()) {
+      <mat-spinner diameter="28" aria-label="Loading" />
+    } @else if (catalog.failed()) {
+      <p role="alert">
+        Unable to load data.
+        <button mat-button (click)="refresh()">Retry</button>
+      </p>
+    } @else if (!catalog.value()?.length) {
+      <empty-state message="Add a catalog test to create an order." />
+    }
+    <button mat-flat-button [disabled]="form.invalid || saving">
+      {{ saving ? "Saving…" : "Create order" }}
+    </button>
+  </form>
+</article>
+<article>
+  <div class="section-head">
+    <h2>Today's orders</h2>
+    <select aria-label="Filter by status" [formControl]="filter">
+      <option value="">All statuses</option>
+      <option value="PENDING">Pending</option>
+      <option value="COMPLETED">Completed</option>
+    </select>
+  </div>
+  @if (state.loading()) {
+    <mat-spinner diameter="28" aria-label="Loading" />
+  } @else if (state.failed()) {
+    <p role="alert">
+      Unable to load data. <button mat-button (click)="refresh()">Retry</button>
+    </p>
+  } @else {
+    <orders-table [rows]="filtered" />
+  }
+</article>
